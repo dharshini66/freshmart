@@ -1,177 +1,191 @@
-# 🛒 FreshMart — Smart Grocery Store Management System
+# 🛒 FreshMart — Smart Full-Stack Grocery Management & POS System
 
-A fully responsive, feature-rich grocery store management web application built
-with vanilla HTML, CSS, and JavaScript. No build step required — just open in a
-browser or serve with VS Code Live Server.
+FreshMart is an enterprise-ready, full-stack grocery supermarket management and Point-of-Sale (POS) platform. Built with a modern **React (Vite) frontend**, a robust **Node.js / Express REST API backend**, and a zero-configuration **SQLite database** with JWT security and atomic inventory management.
 
 ---
 
-## 🚀 Quick Start
+## 🌟 Key Features
 
-### Option 1 — VS Code Live Server (Recommended)
-1. Open the project folder in **VS Code**
-2. Install the **Live Server** extension (by Ritwick Dey)
-3. Right-click `index.html` → **Open with Live Server**
-4. Browser opens at `http://127.0.0.1:5500`
+### 🛍️ Modern Customer Storefront
+- **E-Commerce Catalog**: Browse farm-fresh groceries categorized by Dairy, Fruits, Vegetables, Grains, Bakery, Snacks, and Beverages.
+- **Real-Time Search & Filter**: Instant search by product name, category, or barcode.
+- **Slide-Out Cart Drawer**: Quantity stepper, dynamic price calculation with 5% GST tax breakdown.
+- **One-Click Checkout**: Delivery address capture, multiple payment methods (Cash on Delivery, UPI / QR, Cards).
+- **Customer Order History**: Customers can view past orders, track status, and view thermal receipts.
 
-### Option 2 — Direct File Open
-- Double-click `index.html` to open in any browser
-- Note: Some browsers may block localStorage on `file://` — use Live Server if you hit issues
+### 🧾 Point-of-Sale (POS) Billing Desk (Cashiers & Staff)
+- **Barcode Scanner Simulation**: Scan or type barcodes (e.g. `8901234560001`) or product IDs to instantly add to bill.
+- **Quick-Pick Grid**: Tap items to add to current bill with live stock visibility.
+- **Atomic Stock Deduction**: Automatically deducts product quantities in an isolated database transaction upon billing.
+- **Thermal & A4 Print-Ready Receipts**: Formatted receipts with GSTIN, customer details, cashier name, itemized pricing, and print action.
+
+### 📦 Live Inventory Management (Admin & Staff)
+- **Real-Time Stock Monitoring**: View current stock counts, min-stock alert thresholds, and low-stock warning badges.
+- **Product CRUD**: Add, edit, and delete products with image URLs, category tags, barcode mapping, and linked suppliers.
+- **Low-Stock Triggers**: Instant alerts when items drop below minimum inventory limits.
+
+### 📊 Reports & Visual Analytics (Admin)
+- **Key Performance Indicators**: Total Revenue, Total Bills, Items Sold, and Average Bill Value.
+- **Period Filtering**: Today, This Week, and This Month views.
+- **Interactive Charts (Chart.js)**:
+  - Daily sales trend bar chart (last 7 days).
+  - Revenue distribution doughnut chart by product category.
+- **Searchable Transaction History**: Full audit trail of all store sales with receipt viewing.
+
+### 🚚 Supplier Directory (Admin)
+- Track wholesale distributors, farmers, and manufacturers with phone, email, and location.
+- View linked product categories and supply counts.
 
 ---
 
-## 🔐 Login Credentials
+## 🔐 Demo Credentials
 
-| Role             | Username   | Password   |
-|------------------|------------|------------|
-| Admin / Manager  | `admin`    | `admin123` |
-| Staff / Cashier  | `cashier1` | `cash123`  |
-| Customer         | `customer` | `cust123`  |
+| Role | Username | Password | Access Level |
+| :--- | :--- | :--- | :--- |
+| **Store Manager (Admin)** | `admin` | `admin123` | Full access (Dashboard, Inventory, POS, Reports, Suppliers, Storefront) |
+| **Cashier (Staff)** | `cashier1` | `cash123` | Storefront, POS Billing Desk, Inventory, Dashboard |
+| **Customer** | `customer` | `cust123` | Storefront, Cart, Online Checkout, Order History |
 
-> Admin sees all pages including Reports and Suppliers.  
-> Customer only sees the Product Search page.
+*(You can also use the one-click demo login buttons inside the Sign In modal!)*
 
 ---
 
-## 📁 Project Structure
+## 🛠️ Architecture & Tech Stack
 
 ```
-grocery-store/
-├── index.html          ← Main HTML (single-page app shell)
-├── css/
-│   └── styles.css      ← All styles, responsive design
-├── js/
-│   └── app.js          ← All JavaScript logic (modular sections)
-└── README.md           ← This file
+freshmart/
+├── client/                     # Modern React + Vite Frontend
+│   ├── src/
+│   │   ├── api/api.js          # Centralized REST API client
+│   │   ├── context/            # AuthContext & CartContext
+│   │   ├── components/         # Storefront, POS, Inventory, Reports, Modals
+│   │   └── App.jsx             # Main router and state coordinator
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/                     # Node.js + Express REST API Backend
+│   ├── src/
+│   │   ├── controllers/        # Auth, Products, Orders, Suppliers, Analytics
+│   │   ├── middleware/         # JWT verification & RBAC authorization
+│   │   ├── routes/             # RESTful API route definitions
+│   │   ├── db/                 # SQLite connection, schema & seeder
+│   │   └── index.js            # Express server entry point & static SPA host
+│   ├── data/freshmart.db       # Persistent SQLite database
+│   ├── package.json
+│   └── .env
+│
+├── package.json                # Root convenience scripts
+└── README.md
 ```
 
-### Inside `app.js` (Sectioned by comments)
-| Section | Description |
-|---------|-------------|
-| 1. Default Data | Seed products, suppliers, mock transactions |
-| 2. LocalStorage Helpers | get/save wrappers for persistent data |
-| 3. Authentication | Login / logout logic |
-| 4. Navigation | SPA page routing |
-| 5. Dashboard | Stats, recent transactions, low-stock alerts |
-| 6. Inventory | Product CRUD (add, edit, delete, filter) |
-| 7. Billing / POS | Cart, barcode sim, receipt generation |
-| 8. Product Search | Customer-facing search with category filters |
-| 9. Reports | Chart.js bar + doughnut charts, transaction history |
-| 10. Suppliers | Supplier CRUD |
-| 11. Utilities | Toast notifications, date formatter, emoji mapper |
-| 12. Initialisation | DOMContentLoaded setup |
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, Vite, Lucide Icons, Chart.js, Plus Jakarta Sans |
+| **Backend** | Node.js v22, Express.js, CORS, Dotenv |
+| **Database** | SQLite3 (file-based, zero setup required) |
+| **Security** | JSON Web Tokens (JWT), Bcrypt.js password hashing, RBAC |
 
 ---
 
-## ✨ Features
+## 🚀 Quick Start Guide
 
-### 🔑 Authentication
-- Login for Admin, Staff, and Customer roles
-- Role-based access (admin-only pages hidden for customers/staff)
-- Redirect to appropriate landing page per role
+### Prerequisites
+- Node.js (v18 or higher)
+- npm (v9 or higher)
 
-### 📦 Inventory Management (Admin/Staff)
-- View all products in a sortable, searchable table
-- Add / Edit / Delete products
-- Filter by category, stock level, or search term
-- Low-stock badge alerts (orange = low, red = out of stock)
-
-### 🧾 Billing / POS
-- Click product cards or enter barcode to add to cart
-- Barcode scanner simulation (enter barcode ID in input field)
-- Adjust quantities with +/− controls
-- Auto-calculate subtotal + GST (5%) + total
-- Print-ready receipt with customer name, date, itemised breakdown
-- Stock auto-deducted on bill generation
-
-### 📊 Reports & Analytics
-- Period filter: Today / This Week / This Month
-- Revenue, bills count, items sold, average bill value
-- **Bar chart** — daily revenue for last 7 days
-- **Doughnut chart** — revenue breakdown by category
-- Full transaction history table with search
-
-### 🔍 Customer Search
-- Real-time product search by name or category
-- Category pill filters
-- Shows stock availability and price
-- Out-of-stock products visually dimmed
-
-### 🚚 Supplier Management (Admin only)
-- Add / Edit / Delete suppliers
-- Link suppliers to product categories
-- Contact info, email, and address stored
-
----
-
-## 💾 Data Storage
-
-All data is stored in **localStorage** under these keys:
-
-| Key | Contents |
-|-----|----------|
-| `fm_products` | Product catalogue array |
-| `fm_suppliers` | Supplier records array |
-| `fm_transactions` | Bill/transaction history array |
-
-> Data resets if you clear browser storage. Products and suppliers persist between sessions.
-
----
-
-## 📱 Responsive Design
-
-- **Desktop**: Full sidebar + content layout
-- **Tablet**: Collapsed stats grid, single-column charts
-- **Mobile**: Hamburger menu, slide-in sidebar, stacked layout
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| HTML5 | Page structure and semantic markup |
-| CSS3 | Custom properties, flexbox, grid, animations |
-| Vanilla JavaScript (ES6+) | All app logic, no frameworks |
-| [Chart.js 4](https://www.chartjs.org/) | Bar and doughnut charts in Reports |
-| [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) | Typography |
-| localStorage API | Client-side data persistence |
-
----
-
-## 🌐 Pushing to GitHub
+### 1. Installation
+In the root directory, install dependencies for both server and client:
 
 ```bash
-# 1. Create a new repo on github.com first, then:
+# Install server dependencies
+cd server
+npm install
 
-cd grocery-store
-git init
+# Install client dependencies
+cd ../client
+npm install
+cd ..
+```
+
+### 2. Seed Database
+Initialize the database with 20+ realistic grocery items, 6 suppliers, default users, and 7 days of sales history:
+
+```bash
+npm run seed
+```
+
+### 3. Run Application
+
+#### Option A — Unified Production Server (Recommended)
+Build the frontend and run everything from the Express server:
+
+```bash
+# Build frontend
+npm run build
+
+# Start the full-stack server
+npm start
+```
+Open **[http://localhost:5000](http://localhost:5000)** in your browser!
+
+#### Option B — Development Mode (Live Reloading)
+Run the backend and frontend in separate terminals:
+
+```bash
+# Terminal 1: Start Backend (Port 5000)
+npm run server:dev
+
+# Terminal 2: Start Frontend Vite Dev Server (Port 3000)
+npm run client
+```
+Open **[http://localhost:3000](http://localhost:3000)** in your browser!
+
+---
+
+## 📡 REST API Reference
+
+### Authentication (`/api/auth`)
+- `POST /api/auth/register` — Register a new customer account
+- `POST /api/auth/login` — Sign in and receive a JWT bearer token
+- `GET /api/auth/me` — Retrieve current authenticated user profile
+
+### Products (`/api/products`)
+- `GET /api/products` — List products (filters: `search`, `category`, `stock`)
+- `GET /api/products/categories` — Get category breakdown with counts
+- `GET /api/products/low-stock` — List products below min stock (Admin/Staff)
+- `GET /api/products/:id` — Get product by ID or barcode
+- `POST /api/products` — Create new product (Admin/Staff)
+- `PUT /api/products/:id` — Update product details (Admin/Staff)
+- `DELETE /api/products/:id` — Delete product (Admin only)
+
+### Orders & Billing (`/api/orders`)
+- `POST /api/orders` — Create bill / place order (validates stock, decrements inventory atomically)
+- `GET /api/orders` — View order history with filters (Admin/Staff)
+- `GET /api/orders/my-orders` — View customer's personal orders
+- `GET /api/orders/:id` — View single order with full itemized breakdown
+
+### Analytics & Reports (`/api/analytics`)
+- `GET /api/analytics/dashboard` — Live store stats (products, sales today, low stock count, recent bills)
+- `GET /api/analytics/sales-report?period=today|week|month` — Revenue, items sold, daily sales trend, category distribution
+
+### Suppliers (`/api/suppliers`)
+- `GET /api/suppliers` — List all suppliers (Admin/Staff)
+- `POST /api/suppliers` — Add supplier (Admin)
+- `PUT /api/suppliers/:id` — Update supplier (Admin)
+- `DELETE /api/suppliers/:id` — Delete supplier (Admin)
+
+---
+
+## 📤 Pushing Changes to GitHub
+
+To push these new backend and frontend files to your GitHub repository:
+
+```bash
 git add .
-git commit -m "Initial commit: FreshMart grocery management system"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/freshmart.git
-git push -u origin main
+git commit -m "Feat: Complete full-stack transformation with Express backend, SQLite database, and modern React frontend"
+git push origin main
 ```
 
 ---
 
-## 📋 Demo Data
-
-The app ships with:
-- **20 products** across 7 categories (Dairy, Fruits, Vegetables, Grains, Bakery, Snacks, Beverages)
-- **6 suppliers** (Amul Dairy, Golden Grains, Farm Fresh, etc.)
-- **~45 mock transactions** spread over the last 7 days
-
----
-
-## 👥 Target Users
-
-| User | Access Level |
-|------|-------------|
-| Store Manager (Admin) | All pages |
-| Staff / Cashier | Inventory, Billing, Search |
-| Customer | Product Search only |
-
----
-
-*Built as a college project demonstration — FreshMart © 2024*
+*FreshMart © 2026 — Built with ❤️ for Modern Grocery Retail*

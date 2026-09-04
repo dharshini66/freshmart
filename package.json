@@ -1,0 +1,26 @@
+{
+  "name": "freshmart",
+  "version": "2.0.0",
+  "description": "Full-Stack Grocery Store Management & POS System with Express, SQLite, and React",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "server": "node server/src/index.js",
+    "server:dev": "node --watch server/src/index.js",
+    "client": "npm --prefix client run dev",
+    "client:build": "npm --prefix client run build",
+    "build": "npm --prefix client run build",
+    "seed": "node server/src/db/seed.js",
+    "test:api": "node server/test-api.js"
+  },
+  "keywords": [
+    "grocery-store",
+    "pos-system",
+    "supermarket-management",
+    "express",
+    "sqlite",
+    "react",
+    "fullstack"
+  ],
+  "author": "FreshMart",
+  "license": "MIT"
+}
